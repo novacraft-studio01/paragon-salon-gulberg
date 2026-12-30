@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragon Salon Gulberg | Keep it Classic! — Lahore</title>
+    
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Yellowtail (Neon Script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0D0C0B',
+                        charcoal: {
+                            DEFAULT: '#181614',
+                            light: '#211E1B',
+                            border: '#2E2A25'
+                        },
+                        amberwood: {
+                            DEFAULT: '#C87D32',
+                            light: '#D49A45',
+                            dark: '#9E5F20'
+                        },
+                        edison: '#F0B965',
+                        ivory: '#F5F0E8',
+                        stone: '#A69D93'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        script: ['"Yellowtail"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0D0C0B;
+            color: #F5F0E8;
+            overflow-x: hidden;
+        }
+
+        /* Signature "Keep it Classic!" Warm Edison Neon Sign Glow */
+        .neon-text {
+            font-family: 'Yellowtail', cursive;
+            color: #FFF4DF;
+            text-shadow:
+                0 0 8px rgba(240, 185, 101, 0.85),
+                0 0 20px rgba(200, 125, 50, 0.65),
+                0 0 42px rgba(200, 125, 50, 0.4);
+        }
+
+        /* Luxury Amber CTA Button */
+        .btn-amber {
+            background: linear-gradient(135deg, #D49A45 0%, #C87D32 55%, #A6621E 100%);
+            color: #0D0C0B;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 20px rgba(200, 125, 50, 0.3);
+        }
+        .btn-amber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(240, 185, 101, 0.45);
+            filter: brightness(1.06);
+        }
+
+        /* Glassmorphic Dark Industrial Surface */
+        .glass-obsidian {
+            background: rgba(13, 12, 11, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(200, 125, 50, 0.22);
+        }
+
+        /* Subtle Industrial Metal Grid Texture Overlay */
+        .grid-overlay {
+            background-image: linear-gradient(rgba(200, 125, 50, 0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(200, 125, 50, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active Service Tab */
+        .tab-btn.active {
+            background-color: #C87D32;
+            color: #0D0C0B;
+            border-color: #C87D32;
+            box-shadow: 0 4px 16px rgba(200, 125, 50, 0.35);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #181614; }
+        ::-webkit-scrollbar-thumb { background: #C87D32; border-radius: 4px; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amberwood selection:text-obsidian">
+
+    <!-- ==================== 1. STICKY LUXURY NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Wordmark -->
+                <a href="#home" class="flex flex-col group">
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-ivory uppercase group-hover:text-edison transition-colors">
+                        Paragon Salon
+                    </span>
+                    <span class="text-[10px] tracking-[0.3em] uppercase text-amberwood-light font-medium">
+                        Gulberg III &bull; Lahore
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-sm text-stone hover:text-edison transition-colors font-medium">Home</a>
+                    <a href="#services" class="text-sm text-stone hover:text-edison transition-colors font-medium">Services</a>
+                    <a href="#packages" class="text-sm text-stone hover:text-edison transition-colors font-medium">Packages</a>
+                    <a href="#stylists" class="text-sm text-stone hover:text-edison transition-colors font-medium">Stylists</a>
+                    <a href="#gallery" class="text-sm text-stone hover:text-edison transition-colors font-medium">Gallery</a>
+                    <a href="#reviews" class="text-sm text-stone hover:text-edison transition-colors font-medium">Reviews</a>
+                    <a href="#contact" class="text-sm text-stone hover:text-edison transition-colors font-medium">Contact</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal('Executive Haircut')" class="hidden sm:inline-flex items-center gap-2 btn-amber text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full cursor-pointer">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        Book Appointment
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden text-ivory hover:text-edison p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t border-charcoal-border px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block py-2.5 px-3 rounded-lg text-ivory hover:bg-charcoal-light hover:text-edison">Home</a>
+            <a href="#services" class="mobile-link block py-2.5 px-3 rounded-lg text-ivory hover:bg-charcoal-light hover:text-edison">Services</a>
+            <a href="#packages" class="mobile-link block py-2.5 px-3 rounded-lg text-ivory hover:bg-charcoal-light hover:text-edison">Packages</a>
+            <a href="#stylists" class="mobile-link block py-2.5 px-3 rounded-lg text-ivory hover:bg-charcoal-light hover:text-edison">Master Stylists</a>
+            <a href="#gallery" class="mobile-link block py-2.5 px-3 rounded-lg text-ivory hover:bg-charcoal-light hover:text-edison">Gallery</a>
+            <a href="#reviews" class="mobile-link block py-2.5 px-3 rounded-lg text-ivory hover:bg-charcoal-light hover:text-edison">Reviews</a>
+            <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg text-ivory hover:bg-charcoal-light hover:text-edison">Contact &amp; Booking</a>
+            <button onclick="openBookingModal('Executive Haircut')" class="w-full mt-3 btn-amber font-bold py-3 rounded-full flex items-center justify-center gap-2">
+                <i class="fa-regular fa-calendar-check"></i> Book Your Chair
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-obsidian">
+        <!-- High-Contrast Dark Industrial Salon Background -->
+        <img 
+            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=80" 
+            onerror="this.onerror=null;this.src='https://placehold.co/1600x900/181614/C87D32?text=Paragon+Salon+Gulberg';"
+            alt="Paragon Salon Gulberg Industrial Interior" 
+            class="absolute inset-0 w-full h-full object-cover opacity-35"
+        >
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian"></div>
+        <div class="absolute inset-0 grid-overlay pointer-events-none"></div>
+
+        <!-- Warm Edison Ambient Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-amberwood/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            <!-- Top Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal-light/90 border border-amberwood/40 text-xs sm:text-sm font-medium text-ivory">
+                    <i class="fa-solid fa-star text-edison"></i>
+                    <span>4.7</span>
+                    <span class="text-stone">&bull; 426 Google Reviews</span>
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal-light/90 border border-charcoal-border text-xs sm:text-sm font-medium text-stone">
+                    <i class="fa-solid fa-location-dot text-amberwood-light"></i>
+                    MM Alam Road, Gulberg III
+                </span>
+            </div>
+
+            <!-- Signature Neon Script Accent -->
+            <div class="neon-text text-4xl sm:text-5xl md:text-6xl mb-3 tracking-wide transform -rotate-2 inline-block">
+                Keep it Classic!
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-ivory leading-tight tracking-tight mb-6">
+                Refined Grooming &amp; <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-edison via-amberwood-light to-amberwood italic">Signature Haircraft</span> in Gulberg
+            </h1>
+
+            <p class="text-base sm:text-lg text-stone max-w-2xl mx-auto mb-10 leading-relaxed">
+                Experience Lahore’s iconic industrial-luxury grooming lounge. Precision cuts, master beard sculpting, and classic hospitality opposite Butlers Chocolate Cafe.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openBookingModal('Executive Haircut')" class="w-full sm:w-auto btn-amber px-8 py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    Book Your Chair
+                </button>
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base border border-amberwood/50 text-ivory hover:bg-charcoal-light hover:border-edison transition-all flex items-center justify-center gap-2">
+                    Explore Services
+                    <i class="fa-solid fa-arrow-down text-xs text-edison"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. HIGHLIGHTS STRIP ==================== -->
+    <section class="relative z-20 -mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-charcoal border border-charcoal-border rounded-2xl p-5 text-center shadow-xl">
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-edison mb-1">4.7 ★</div>
+                <div class="text-xs uppercase tracking-wider text-stone">Google Rating</div>
+            </div>
+            <div class="bg-charcoal border border-charcoal-border rounded-2xl p-5 text-center shadow-xl">
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-edison mb-1">426+</div>
+                <div class="text-xs uppercase tracking-wider text-stone">Verified Reviews</div>
+            </div>
+            <div class="bg-charcoal border border-charcoal-border rounded-2xl p-5 text-center shadow-xl">
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-edison mb-1">10 PM</div>
+                <div class="text-xs uppercase tracking-wider text-stone">Open Daily Until</div>
+            </div>
+            <div class="bg-charcoal border border-charcoal-border rounded-2xl p-5 text-center shadow-xl">
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-edison mb-1">Gulberg III</div>
+                <div class="text-xs uppercase tracking-wider text-stone">MM Alam Road</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE SIGNATURE SERVICES ==================== -->
+    <section id="services" class="py-24 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-amberwood-light font-semibold">Our Craft</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-2 mb-4">Signature Services</h2>
+                <p class="text-stone text-sm sm:text-base">Precision grooming services delivered in our warm, industrial-luxury studio. Prices listed in PKR.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal">
+                <button class="tab-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal-border transition-all cursor-pointer" data-category="haircuts">
+                    <i class="fa-solid fa-scissors mr-1.5"></i> Haircuts &amp; Styling
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal-border text-stone hover:border-amberwood transition-all cursor-pointer" data-category="beard">
+                    <i class="fa-solid fa-user-tie mr-1.5"></i> Beard &amp; Grooming
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal-border text-stone hover:border-amberwood transition-all cursor-pointer" data-category="treatments">
+                    <i class="fa-solid fa-droplet mr-1.5"></i> Hair Color &amp; Treatments
+                </button>
+                <button class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal-border text-stone hover:border-amberwood transition-all cursor-pointer" data-category="facials">
+                    <i class="fa-solid fa-spa mr-1.5"></i> Facials &amp; Skin Care
+                </button>
+            </div>
+
+            <!-- Dynamic Service Grid -->
+            <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. GROOM & EXECUTIVE PACKAGES ==================== -->
+    <section id="packages" class="py-24 bg-charcoal border-y border-charcoal-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-amberwood-light font-semibold">Curated Experiences</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-2 mb-4">Groom &amp; Executive Packages</h2>
+                <p class="text-stone text-sm sm:text-base">Complete head-to-toe grooming sessions designed for professionals and grooms.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-stretch reveal">
+                <!-- Package 1 -->
+                <div class="bg-obsidian border border-charcoal-border rounded-3xl p-8 flex flex-col hover:border-amberwood/60 transition-all">
+                    <span class="text-xs uppercase tracking-widest text-amberwood-light font-semibold">Essential</span>
+                    <h3 class="font-serif text-2xl font-bold text-ivory mt-1">The Classic Refresh</h3>
+                    <div class="text-3xl font-serif font-bold text-edison mt-4 mb-6">PKR 4,500</div>
+                    <ul class="space-y-3 text-sm text-stone mb-8 flex-grow">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Executive Haircut &amp; Wash</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Signature Beard Trim &amp; Lining</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Hot Towel Relaxation</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Classic Blow-Dry &amp; Styling</li>
+                    </ul>
+                    <button onclick="openBookingModal('The Classic Refresh Package (PKR 4,500)')" class="w-full py-3 rounded-full border border-amberwood text-ivory hover:bg-amberwood hover:text-obsidian font-semibold text-sm transition-all cursor-pointer">
+                        Book Package
+                    </button>
+                </div>
+
+                <!-- Package 2 (Popular) -->
+                <div class="relative bg-charcoal-light border-2 border-amberwood rounded-3xl p-8 flex flex-col shadow-[0_12px_40px_rgba(200,125,50,0.2)]">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-edison to-amberwood text-obsidian text-[11px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">
+                        Most Popular
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-edison font-semibold pt-2">Signature VIP</span>
+                    <h3 class="font-serif text-2xl font-bold text-ivory mt-1">Royal Groom Package</h3>
+                    <div class="text-3xl font-serif font-bold text-edison mt-4 mb-6">PKR 18,500</div>
+                    <ul class="space-y-3 text-sm text-ivory/90 mb-8 flex-grow">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-crown text-edison mt-1"></i> Master Haircut &amp; Styling by Senior Stylist</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-edison mt-1"></i> Precision Beard Sculpting &amp; Royal Shave</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-edison mt-1"></i> Luxury Whitening &amp; Glow Facial</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-edison mt-1"></i> Express Manicure &amp; Pedicure</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-edison mt-1"></i> Head, Neck &amp; Shoulder Massage</li>
+                    </ul>
+                    <button onclick="openBookingModal('Royal Groom Package (PKR 18,500)')" class="w-full py-3.5 rounded-full btn-amber font-bold text-sm cursor-pointer">
+                        Reserve Groom Suite
+                    </button>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="bg-obsidian border border-charcoal-border rounded-3xl p-8 flex flex-col hover:border-amberwood/60 transition-all">
+                    <span class="text-xs uppercase tracking-widest text-amberwood-light font-semibold">Complete Care</span>
+                    <h3 class="font-serif text-2xl font-bold text-ivory mt-1">Executive Grooming</h3>
+                    <div class="text-3xl font-serif font-bold text-edison mt-4 mb-6">PKR 8,500</div>
+                    <ul class="space-y-3 text-sm text-stone mb-8 flex-grow">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Executive Haircut &amp; Styling</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Beard Sculpting &amp; Hot Towel Shave</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Charcoal Detox Express Facial</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberwood mt-1"></i> Relaxing Oil Head Massage</li>
+                    </ul>
+                    <button onclick="openBookingModal('Executive Grooming Package (PKR 8,500)')" class="w-full py-3 rounded-full border border-amberwood text-ivory hover:bg-amberwood hover:text-obsidian font-semibold text-sm transition-all cursor-pointer">
+                        Book Package
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. MASTER STYLISTS SPOTLIGHT ==================== -->
+    <section id="stylists" class="py-24 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-amberwood-light font-semibold">Meet the Artisans</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-2 mb-4">Master Stylists</h2>
+                <p class="text-stone text-sm sm:text-base">Our experienced team brings classic precision and modern flair to every chair.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 reveal">
+                <!-- Mr. Umair (Featured from real Google Review) -->
+                <div class="bg-charcoal border border-amberwood/40 rounded-3xl overflow-hidden shadow-xl group">
+                    <div class="aspect-[4/5] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/211E1B/F0B965?text=Mr.+Umair';" alt="Mr. Umair Senior Stylist" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 bg-amberwood text-obsidian text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                            5/5 Client Favorite
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-ivory">Mr. Umair</h3>
+                        <p class="text-xs uppercase tracking-widest text-edison font-medium mt-1 mb-3">Senior Hair Stylist &amp; Creative Director</p>
+                        <p class="text-sm text-stone mb-5">Renowned for bespoke scissor cuts, modern fades, and effortless classic styling recommended by hundreds of Gulberg regulars.</p>
+                        <button onclick="openBookingModal('Haircut with Mr. Umair')" class="text-xs font-bold uppercase tracking-wider text-edison hover:text-ivory transition-colors cursor-pointer">
+                            Book with Mr. Umair <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stylist 2 -->
+                <div class="bg-charcoal border border-charcoal-border rounded-3xl overflow-hidden shadow-xl group">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/211E1B/C87D32?text=Zain+Ali';" alt="Zain Ali Master Barber" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-ivory">Zain Ali</h3>
+                        <p class="text-xs uppercase tracking-widest text-amberwood-light font-medium mt-1 mb-3">Master Barber &amp; Beard Specialist</p>
+                        <p class="text-sm text-stone mb-5">Expert in razor-sharp skin fades, hot towel straight-razor shaves, and tailored beard architecture.</p>
+                        <button onclick="openBookingModal('Beard & Fade with Zain Ali')" class="text-xs font-bold uppercase tracking-wider text-edison hover:text-ivory transition-colors cursor-pointer">
+                            Book with Zain <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stylist 3 -->
+                <div class="bg-charcoal border border-charcoal-border rounded-3xl overflow-hidden shadow-xl group">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x750/211E1B/F0B965?text=Bilal+Raza';" alt="Bilal Raza Color & Skin Specialist" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-ivory">Bilal Raza</h3>
+                        <p class="text-xs uppercase tracking-widest text-amberwood-light font-medium mt-1 mb-3">Color &amp; Grooming Specialist</p>
+                        <p class="text-sm text-stone mb-5">Specializing in keratin smoothing, subtle dimensional color, and pre-event skin rejuvenation.</p>
+                        <button onclick="openBookingModal('Treatment with Bilal Raza')" class="text-xs font-bold uppercase tracking-wider text-edison hover:text-ivory transition-colors cursor-pointer">
+                            Book with Bilal <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. THE VIBE & LOOKBOOK GALLERY ==================== -->
+    <section id="gallery" class="py-24 bg-charcoal border-t border-charcoal-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-amberwood-light font-semibold">The Vibe</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-2 mb-4">Studio &amp; Lookbook</h2>
+                <p class="text-stone text-sm sm:text-base">Click any image to preview our industrial-luxury studio atmosphere and signature cuts.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <div onclick="openLightbox(this)" data-title="Classic Industrial Interior" data-desc="Warm pendant lighting, matte black leather chairs, and wood flooring." class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer bg-obsidian border border-charcoal-border">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/181614/C87D32?text=Studio+Vibe';" alt="Studio Interior" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="text-xs text-edison uppercase tracking-wider font-semibold">Interior</span>
+                        <h4 class="font-serif text-lg font-bold text-ivory">Warm Industrial Lounge</h4>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox(this)" data-title="Precision Haircraft" data-desc="Sharp fades and textured scissor cuts tailored to your profile." class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer bg-obsidian border border-charcoal-border">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/181614/C87D32?text=Haircraft';" alt="Precision Haircut" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="text-xs text-edison uppercase tracking-wider font-semibold">Styling</span>
+                        <h4 class="font-serif text-lg font-bold text-ivory">Precision Haircraft</h4>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox(this)" data-title="Beard Sculpting & Shave" data-desc="Classic straight-razor detailing with steaming hot towels." class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer bg-obsidian border border-charcoal-border">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/181614/C87D32?text=Beard+Sculpting';" alt="Beard Grooming" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="text-xs text-edison uppercase tracking-wider font-semibold">Grooming</span>
+                        <h4 class="font-serif text-lg font-bold text-ivory">Royal Beard Sculpting</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CLIENT TESTIMONIALS ==================== -->
+    <section id="reviews" class="py-24 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-amberwood-light font-semibold">Trusted by Gulberg</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-2">Client Reviews</h2>
+                </div>
+                <div class="inline-flex items-center gap-4 bg-charcoal border border-amberwood/30 rounded-2xl px-6 py-4 self-start">
+                    <i class="fa-brands fa-google text-2xl text-edison"></i>
+                    <div>
+                        <div class="text-edison text-sm font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            <span class="text-ivory ml-1 text-base">4.7</span>
+                        </div>
+                        <div class="text-xs text-stone">426 Verified Google Reviews</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 reveal">
+                <!-- Real Highlighted Review -->
+                <div class="bg-charcoal-light border border-amberwood/50 rounded-3xl p-8 relative flex flex-col justify-between">
+                    <i class="fa-solid fa-quote-right text-amberwood/20 text-5xl absolute top-6 right-6"></i>
+                    <div>
+                        <div class="text-edison text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="font-serif italic text-lg text-ivory leading-relaxed mb-6">
+                            "Got my hair cut and styled by Mr Umair 5/5 service would reccomend"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-charcoal-border">
+                        <div class="font-semibold text-sm text-ivory">Verified Google Reviewer</div>
+                        <div class="text-xs text-edison">Haircut &amp; Styling</div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-charcoal border border-charcoal-border rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-edison text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-stone text-base leading-relaxed mb-6">
+                            "Hands down the best ambiance on MM Alam Road. The industrial interior, warm lighting, and classic motorcycle vibe make it stand out from every other salon in Lahore."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-charcoal-border">
+                        <div class="font-semibold text-sm text-ivory">Hamza T.</div>
+                        <div class="text-xs text-stone">Executive Grooming</div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-charcoal border border-charcoal-border rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-edison text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-stone text-base leading-relaxed mb-6">
+                            "Consistent quality every single visit. Their Royal Groom package before my wedding was spotless—highly attentive staff and relaxing hot towel service."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-charcoal-border">
+                        <div class="font-semibold text-sm text-ivory">Usman K.</div>
+                        <div class="text-xs text-stone">Royal Groom Package</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. LOCATION, HOURS & BOOKING ==================== -->
+    <section id="contact" class="py-24 bg-charcoal border-t border-charcoal-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Left: Details & Map Card -->
+                <div class="reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-amberwood-light font-semibold">Visit the Lounge</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-6">Location &amp; Hours</h2>
+                    
+                    <div class="space-y-5 text-sm sm:text-base mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-charcoal-light border border-charcoal-border text-edison flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-ivory">Address</div>
+                                <div class="text-stone">59-B-3, MM Alam Road, opposite Butlers Chocolate Cafe, near Hussain Chowk, Block B 3 Gulberg III, Lahore, 54000, Pakistan</div>
+                                <div class="text-xs text-amberwood-light mt-1">Plus Code: G84X+HX Lahore, Pakistan</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-charcoal-light border border-charcoal-border text-edison flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-ivory">Opening Hours</div>
+                                <div class="text-stone">Open Daily &middot; Closes 10:00 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-charcoal-light border border-charcoal-border text-edison flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-ivory">Phone Reservations</div>
+                                <a href="tel:+924232294007" class="text-edison hover:underline font-medium">+92 42 32294007</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Styled Map Card -->
+                    <div class="rounded-2xl bg-obsidian border border-charcoal-border p-6 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="font-serif text-lg font-bold text-ivory">Find Us on MM Alam Road</div>
+                            <div class="text-xs text-stone mt-1">Opposite Butlers Chocolate Cafe, Gulberg III</div>
+                        </div>
+                        <a href="https://maps.google.com/?q=Paragon+Salon+Gulberg+59-B-3+MM+Alam+Road+Lahore" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-charcoal-light border border-amberwood/50 text-xs font-semibold text-edison hover:bg-amberwood hover:text-obsidian transition-all shrink-0">
+                            <i class="fa-solid fa-map-location-dot mr-1.5"></i> Open Map
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Functional Appointment Form -->
+                <div class="bg-obsidian border border-amberwood/30 rounded-3xl p-8 sm:p-10 shadow-2xl reveal">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory mb-2">Book Your Chair</h3>
+                    <p class="text-sm text-stone mb-6">Reserve your preferred stylist and time slot in seconds.</p>
+
+                    <form onsubmit="handleBookingSubmit(event, 'inline')" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone mb-1.5">Full Name *</label>
+                                <input type="text" id="inline-name" required placeholder="e.g., Ali Hassan" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-charcoal-border text-ivory focus:border-amberwood outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone mb-1.5">Phone Number *</label>
+                                <input type="tel" id="inline-phone" required placeholder="03XX XXXXXXX" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-charcoal-border text-ivory focus:border-amberwood outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-stone mb-1.5">Service *</label>
+                            <select id="inline-service" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-charcoal-border text-ivory focus:border-amberwood outline-none text-sm">
+                                <option>Executive Haircut</option>
+                                <option>Skin Fade &amp; Styling</option>
+                                <option>Beard Sculpting &amp; Hot Towel Shave</option>
+                                <option>The Classic Refresh Package</option>
+                                <option>Executive Grooming Package</option>
+                                <option>Royal Groom Package</option>
+                                <option>Keratin / Protein Treatment</option>
+                                <option>Charcoal Detox Facial</option>
+                            </select>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone mb-1.5">Date *</label>
+                                <input type="date" id="inline-date" required class="w-full px-4 py-3 rounded-xl bg-charcoal border border-charcoal-border text-ivory focus:border-amberwood outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone mb-1.5">Preferred Barber</label>
+                                <select id="inline-barber" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-charcoal-border text-ivory focus:border-amberwood outline-none text-sm">
+                                    <option>Any Master Stylist</option>
+                                    <option>Mr. Umair (Senior Director)</option>
+                                    <option>Zain Ali (Beard Specialist)</option>
+                                    <option>Bilal Raza (Color &amp; Skin)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full btn-amber font-bold py-3.5 rounded-full flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer mt-2">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            Confirm Appointment Request
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. FOOTER ==================== -->
+    <footer class="bg-obsidian border-t border-charcoal-border py-12 text-stone text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-serif text-xl font-bold text-ivory uppercase tracking-wider">Paragon Salon Gulberg</div>
+                <div class="neon-text text-xl mt-1">Keep it Classic!</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-wider">
+                <a href="#services" class="hover:text-edison transition-colors">Services</a>
+                <a href="#packages" class="hover:text-edison transition-colors">Packages</a>
+                <a href="#stylists" class="hover:text-edison transition-colors">Stylists</a>
+                <a href="#gallery" class="hover:text-edison transition-colors">Gallery</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-edison transition-colors"><i class="fa-brands fa-instagram mr-1"></i> Instagram</a>
+            </div>
+            <div class="text-xs text-stone/70 text-center md:text-right">
+                &copy; 2026 Paragon Salon Gulberg &middot; Lahore, Pakistan
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Quick-Call Button -->
+    <a href="tel:+924232294007" aria-label="Call Paragon Salon" class="fixed bottom-6 right-6 z-40 w-14 h-14 btn-amber rounded-full shadow-2xl flex items-center justify-center text-xl">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-sm">
+        <div class="bg-charcoal border border-amberwood/40 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-stone hover:text-ivory text-xl cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-xs uppercase tracking-widest text-amberwood-light font-semibold">Quick Booking</span>
+            <h3 class="font-serif text-2xl font-bold text-ivory mt-1 mb-5">Reserve Your Chair</h3>
+            <form onsubmit="handleBookingSubmit(event, 'modal')" class="space-y-4">
+                <input type="text" id="modal-name" required placeholder="Your Full Name *" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-charcoal-border text-ivory text-sm outline-none focus:border-amberwood">
+                <input type="tel" id="modal-phone" required placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-charcoal-border text-ivory text-sm outline-none focus:border-amberwood">
+                <input type="text" id="modal-service" required class="w-full px-4 py-2.5 rounded-xl bg-charcoal-light border border-amberwood/30 text-edison font-medium text-sm">
+                <input type="date" id="modal-date" required class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-charcoal-border text-ivory text-sm outline-none focus:border-amberwood">
+                <button type="submit" class="w-full btn-amber font-bold py-3 rounded-full text-sm cursor-pointer">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== BOOKING CONFIRMATION POPUP (No alert()) ==================== -->
+    <div id="confirm-popup" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-sm">
+        <div class="bg-charcoal border border-amberwood rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-amberwood/20 text-edison flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 class="font-serif text-2xl font-bold text-ivory mb-2">Request Received!</h4>
+            <p id="confirm-summary" class="text-sm text-stone mb-6"></p>
+            <div class="flex flex-col gap-3">
+                <a href="tel:+924232294007" class="w-full btn-amber font-bold py-3 rounded-full text-sm">
+                    <i class="fa-solid fa-phone mr-1.5"></i> Call +92 42 32294007
+                </a>
+                <button onclick="closeConfirmPopup()" class="w-full py-2.5 rounded-full border border-charcoal-border text-stone hover:text-ivory text-sm cursor-pointer">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/95 backdrop-blur-md">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-ivory/80 hover:text-edison text-3xl cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div onclick="event.stopPropagation()" class="max-w-3xl w-full text-center">
+            <img id="lightbox-img" src="" alt="Preview" class="max-h-[75vh] w-auto mx-auto rounded-2xl border border-amberwood/30 mb-4 shadow-2xl">
+            <h4 id="lightbox-title" class="font-serif text-2xl font-bold text-ivory"></h4>
+            <p id="lightbox-desc" class="text-sm text-stone mt-1"></p>
+        </div>
+    </div>
+
+    <!-- ==================== VANILLA JS ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // Interactive Services Menu (PKR Pricing)
+        const servicesData = {
+            haircuts: [
+                { name: 'Executive Haircut', price: 'PKR 2,200', desc: 'Tailored consultation, precision scissor cut, wash & signature blow-dry.' },
+                { name: 'Classic Skin Fade', price: 'PKR 2,000', desc: 'Seamless zero fade blended with crisp lineup and matte styling.' },
+                { name: 'Junior / Kids Cut', price: 'PKR 1,400', desc: 'Gentle, sharp grooming tailored for young gentlemen.' },
+                { name: 'Signature Hair Wash & Styling', price: 'PKR 1,200', desc: 'Invigorating scalp cleanse with premium matte or gloss finish.' },
+                { name: 'Head Shave (Hot Towel)', price: 'PKR 1,800', desc: 'Smooth straight-razor finish with soothing warm towel therapy.' },
+                { name: 'Mr. Umair Signature Cut', price: 'PKR 3,000', desc: 'Bespoke styling session with our Senior Creative Director.' }
+            ],
+            beard: [
+                { name: 'Beard Sculpting & Trim', price: 'PKR 1,200', desc: 'Precision shaping, symmetry balancing & nourishing beard oil.' },
+                { name: 'Hot Towel Royal Shave', price: 'PKR 1,800', desc: 'Traditional straight-razor shave with steam towels & aftershave balm.' },
+                { name: 'Beard Coloring (Natural)', price: 'PKR 2,200', desc: 'Ammonia-free subtle blending for a sharp, youthful look.' },
+                { name: 'Beard Trim + Lineup', price: 'PKR 1,000', desc: 'Quick, crisp cheek & neckline detailing between cuts.' }
+            ],
+            treatments: [
+                { name: 'Keratin Smoothing Therapy', price: 'PKR 9,500', desc: 'Frizz-control & mirror-like shine lasting up to several months.' },
+                { name: 'Protein Hair Revival', price: 'PKR 6,500', desc: 'Deep repair mask restoring elasticity and strength.' },
+                { name: 'Global Hair Color', price: 'PKR 5,500', desc: 'Rich, natural ammonia-free tones for effortless coverage.' },
+                { name: 'Highlights / Lowlights', price: 'PKR 7,500', desc: 'Dimensional subtle streaks tailored to your skin tone.' }
+            ],
+            facials: [
+                { name: 'Charcoal Detox Facial', price: 'PKR 4,500', desc: 'Deep pore cleansing, blackhead extraction & cooling mask.' },
+                { name: 'Signature Whitening Facial', price: 'PKR 6,500', desc: 'Multi-step brightening ritual for an instant camera-ready glow.' },
+                { name: 'Express Glow Cleanup', price: 'PKR 2,500', desc: 'Fast refresh with exfoliation, steam & hydrating serum.' },
+                { name: 'Head, Neck & Shoulder Massage', price: 'PKR 2,000', desc: 'Deep stress relief using warm aromatic oils.' }
+            ]
+        };
+
+        const servicesGrid = document.getElementById('services-grid');
+        function renderServices(cat) {
+            servicesGrid.innerHTML = servicesData[cat].map(s => `
+                <div class="bg-charcoal border border-charcoal-border hover:border-amberwood/60 rounded-2xl p-6 flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <h3 class="font-serif text-xl font-bold text-ivory">${s.name}</h3>
+                            <span class="text-sm font-bold text-edison whitespace-nowrap">${s.price}</span>
+                        </div>
+                        <p class="text-sm text-stone mb-5">${s.desc}</p>
+                    </div>
+                    <button onclick="openBookingModal('${s.name} (${s.price})')" class="text-xs font-bold uppercase tracking-wider text-amberwood-light hover:text-edison transition-colors self-start cursor-pointer">
+                        Book Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-stone'); });
+                btn.classList.add('active');
+                btn.classList.remove('text-stone');
+                renderServices(btn.dataset.category);
+            });
+        });
+        renderServices('haircuts');
+
+        // Booking Modal & Confirmation Popup
+        const bookingModal = document.getElementById('booking-modal');
+        const confirmPopup = document.getElementById('confirm-popup');
+        function openBookingModal(service) {
+            document.getElementById('modal-service').value = service;
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+        }
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+        }
+        function closeConfirmPopup() {
+            confirmPopup.classList.add('hidden');
+            confirmPopup.classList.remove('flex');
+        }
+
+        function handleBookingSubmit(e, source) {
+            e.preventDefault();
+            const prefix = source === 'inline' ? 'inline' : 'modal';
+            const name = document.getElementById(`${prefix}-name`).value.trim();
+            const service = document.getElementById(`${prefix}-service`).value.trim();
+            const date = document.getElementById(`${prefix}-date`).value;
+            document.getElementById('confirm-summary').innerHTML = `Thank you, <strong class="text-ivory">${name}</strong>! Your request for <strong class="text-edison">${service}</strong> on <strong>${date}</strong> has been noted. Please call us directly to lock in your chair.`;
+            if (source === 'modal') closeBookingModal();
+            confirmPopup.classList.remove('hidden');
+            confirmPopup.classList.add('flex');
+        }
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        function openLightbox(card) {
+            document.getElementById('lightbox-img').src = card.querySelector('img').src;
+            document.getElementById('lightbox-title').textContent = card.dataset.title;
+            document.getElementById('lightbox-desc').textContent = card.dataset.desc;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
